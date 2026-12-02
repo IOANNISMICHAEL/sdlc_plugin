@@ -1,0 +1,85 @@
+FUTURE INSTRUCTIONS: planned changes, not implemented yet
+==========================================================
+
+Two changes to make the workflow work the way real software teams work.
+All edits go in .agents/skills/ (the one source). Afterwards run
+`python3 maintainer/sync.py` to regenerate the Claude and Gemini copies,
+run the tests (`python3 -m unittest discover -s maintainer/tests`), then commit.
+
+
+1. VERTICAL SLICES INSTEAD OF LAYERS
+------------------------------------
+
+Problem today:
+  Nothing in the plan format forces an order, so the AI defaults to building
+  in layers: all the database work, then all the backend, then all the
+  frontend. Nothing works end to end until the very end, and problems show
+  up late.
+
+Goal:
+  Work in slices, like a real team. Each slice is one thing a user can see
+  and use, and it includes the database, backend and frontend work needed
+  for just that thing. Slice 1 ships working, then slice 2, and so on.
+
+  Example, "password reset":
+    Slice 1: user can request a reset email  (DB token table + API endpoint + form)
+    Slice 2: user can set a new password      (token check + API endpoint + page)
+    Slice 3: expired and reused links fail    (expiry rule + error handling + message)
+
+Edits:
+  a) .agents/skills/project-planning/SKILL.md
+     Replace the flat "## Approach & Steps" list in the plan schema with
+     numbered slices. Each slice has:
+       - a user-visible outcome as its title
+       - its own database, backend and frontend steps (only what it needs)
+       - its own tests
+       - a "Done when" check
+     Add a "## Current slice" line so any stage knows where work stands.
+
+  b) .agents/skills/project/SKILL.md
+     Tell it to cut work into thin end-to-end slices, smallest useful one
+     first, each one leaving the app working with tests green. No slice may
+     be "just the database" or "just the UI".
+
+  c) .agents/skills/build/SKILL.md
+     Implement one slice at a time: do its DB, backend and frontend steps,
+     run that slice's tests, tick its "Done when", advance "Current slice",
+     then start the next. Stop at a slice boundary if blocked, never midway.
+
+
+2. ONE SUBAGENT PER SLICE
+-------------------------
+
+Goal:
+  Keep each piece of work in a fresh, small context so big features do not
+  pile up into one giant conversation.
+
+Edits:
+  d) .agents/skills/sdlc/SKILL.md
+     Loop over the slices: run each slice in a fresh build subagent
+     ("Implement slice N of the active plan"), check its result, then move to
+     the next. Run the review and audit once at the end (Standard), or after
+     every slice (High-Assurance).
+
+Limits to respect:
+  - In Claude Code a subagent cannot start its own subagents, so the
+    delegating must happen in the orchestrator (sdlc), not inside the stages.
+  - Run slices one after another, not in parallel. Slices usually touch the
+    same files, and parallel edits would collide.
+  - Only work that is truly independent runs in parallel (review and
+    security audit already do).
+  - "Subagents wherever possible" costs more, not less: every subagent
+    starts cold and re-reads the plan and code. Use them where a clean
+    context or real parallelism pays off.
+  - Codex and Gemini CLI follow the same slice rules. They use subagents
+    only where the tool supports them; otherwise they run slices in the
+    same session, re-reading only the plan, the diff and the findings files.
+
+
+3. OPTIONAL: CONFIRM THE RISK LANE
+----------------------------------
+
+Today `project` picks the lane (Fast, Standard, High-Assurance) by itself and
+states it. If a person should always confirm it, edit
+.agents/skills/project/SKILL.md to ask "Lane: <lane>, OK?" before writing the
+plan file.
