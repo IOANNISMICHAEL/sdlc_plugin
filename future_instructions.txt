@@ -119,3 +119,65 @@ Steps:
          session model in the README instead.
   d) Record the table and the reasoning (cost per run vs quality) in the
      README, and review it whenever a tool ships new models.
+
+
+5. MAKE OUR AGENTS THE DEFAULT FOR EVERYDAY WORK (OUTSIDE SDLC)
+---------------------------------------------------------------
+
+Goal:
+  When a developer asks for something in plain words ("add a logout button",
+  "review my changes", "why is this test failing"), the tool should use our
+  build, review, debug, test-runner (and other) agents and skills, not its
+  own generic behavior. The sdlc pipeline stays a separate, explicit command.
+
+Problem today:
+  a) The descriptions don't claim everyday work. They say things like "use
+     when a plan exists", so for a plain request the harness does the work
+     itself.
+  b) build, check, review, audit and test-gate refuse to work without a plan
+     file ("BLOCKED: no active_plan.md"). Only debug, test-runner and
+     verifier work without one.
+
+Edits:
+  1) Descriptions (in .agents/skills/<name>/SKILL.md, the "description"
+     line). Add strong "use proactively" wording with plain trigger words:
+       - build:       "Use proactively for any request to build, implement,
+                       add, create, develop, fix or change code."
+       - review:      "Use proactively whenever the user asks to review,
+                       check or look over code or a change."
+       - audit:       "Use proactively for anything touching auth,
+                       permissions, payments, secrets or personal data."
+       - debug:       "Use proactively when something fails, errors or
+                       behaves unexpectedly and the cause is unclear."
+       - test-runner: "Use proactively after code changes or when tests
+                       fail."
+       - test-arch:   "Use proactively when asked to write or design tests."
+       - verifier:    "Use proactively before saying work is done."
+     Keep sdlc and project explicit-only (sdlc's description already says
+     "Use only when the developer asks for the pipeline").
+
+  2) No-plan mode (in each stage skill's "Resolve the active plan" step).
+     If no plan file exists, do not stop. Treat the developer's request as
+     the plan: state "Scope: ad-hoc request: <one line>", infer the task type
+     from the request and the touched files, apply the same standards,
+     tests and Definition of Done, and skip plan-file updates. Findings
+     files use the header "Reviewing: ad-hoc | <one line>". Still BLOCK on
+     the other plan errors (both plan files exist, empty plan, bad current
+     phase).
+
+  3) Claude Code: the slash commands keep "disable-model-invocation: true"
+     (a typed /build still forks into the agent). Automatic use comes from
+     the agent descriptions in .claude/agents/, which sync.py copies from
+     the skill descriptions. Run maintainer/sync.py after the edits.
+
+  4) Codex and Gemini CLI pick skills automatically from the same
+     descriptions, so no extra config is needed there.
+
+Trade-offs to accept or tune:
+  - In Claude Code each auto-picked agent runs as a subagent: it costs more
+    (starts cold, re-reads code) and the developer sees a summary rather
+    than every step.
+  - Very small edits may still be done directly by the main session; that
+    is fine for the Fast lane.
+  - Test it: after the change, try plain requests in each tool and check
+    which agent or skill actually ran.
