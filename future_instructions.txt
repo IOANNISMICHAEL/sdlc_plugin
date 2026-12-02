@@ -83,3 +83,39 @@ Today `project` picks the lane (Fast, Standard, High-Assurance) by itself and
 states it. If a person should always confirm it, edit
 .agents/skills/project/SKILL.md to ask "Lane: <lane>, OK?" before writing the
 plan file.
+
+
+4. CHOOSE A MODEL FOR EVERY STAGE, IN EVERY TOOL
+------------------------------------------------
+
+Problem today:
+  The repo has no models of its own; each tool brings its own. Only Claude
+  Code picks a model per stage (strong tier "opus" for review, audit, debug,
+  test-arch; standard tier "sonnet" for the rest, set in
+  maintainer/claude-agents.json). In Codex, Gemini CLI and Kiro every stage
+  runs on whatever model the developer has selected.
+
+Goal:
+  Decide, as a company, which model runs each stage in each tool, and write
+  it down in one place, so cost and quality are predictable.
+
+Steps:
+  a) Pick the tools the company standardizes on and the plans that pay for
+     them (Claude, ChatGPT/Codex, Google/Gemini, Kiro).
+  b) Fill in a table: stage x tool -> model. Stages: project, build, review,
+     audit, check, test-gate, test-arch, debug, read, test-runner, verifier,
+     plus re-review rounds. Keep the tier idea: strong model where judgment
+     matters (first review, security audit, debugging, test design), cheaper
+     model for building, fixing, gating and re-checks.
+  c) Put the choices where each tool reads them:
+       - Claude Code: "model" per agent in maintainer/claude-agents.json,
+         then run maintainer/sync.py. Prefer aliases (opus, sonnet, haiku)
+         so new model versions are picked up automatically.
+       - Kiro: the "model" field of a custom agent in .kiro/agents/
+         (confirmed in Kiro's docs).
+       - Codex and Gemini CLI: check their current docs for per-subagent
+         model settings (.codex/agents/, .gemini/agents/). Not verified yet.
+         If a tool cannot set a model per stage, document the recommended
+         session model in the README instead.
+  d) Record the table and the reasoning (cost per run vs quality) in the
+     README, and review it whenever a tool ships new models.
