@@ -1,0 +1,11 @@
+# engineering-workflow
+active_plan.md
+roadmap_plan.md
+phase*_plan.md
+diagnostics_plan.md
+review_findings.md
+security_findings.md
+sdlc_runs.jsonl
+
+__pycache__/
+.DS_Store

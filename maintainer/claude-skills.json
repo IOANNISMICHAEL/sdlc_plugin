@@ -1,0 +1,61 @@
+{
+  "build": {
+    "agent": "build",
+    "argument-hint": "[optional notes]",
+    "disable-model-invocation": "true"
+  },
+  "check": {
+    "agent": "check",
+    "argument-hint": "[optional notes or findings]",
+    "disable-model-invocation": "true"
+  },
+  "debug": {
+    "agent": "debug",
+    "argument-hint": "[log path, job id or error]",
+    "disable-model-invocation": "true"
+  },
+  "read": {
+    "agent": "read",
+    "argument-hint": "[log path, job id or run]",
+    "disable-model-invocation": "true"
+  },
+  "review": {
+    "agent": "review",
+    "argument-hint": "[optional focus]",
+    "disable-model-invocation": "true"
+  },
+  "audit": {
+    "agent": "security-auditor",
+    "argument-hint": "[optional focus, for example: the webhook handler]",
+    "disable-model-invocation": "true"
+  },
+  "test-arch": {
+    "agent": "test-arch",
+    "argument-hint": "[modules or 'design only']",
+    "disable-model-invocation": "true"
+  },
+  "test-gate": {
+    "agent": "test-gate",
+    "argument-hint": "[optional notes]",
+    "disable-model-invocation": "true"
+  },
+  "test-runner": {
+    "agent": "test-runner"
+  },
+  "verifier": {
+    "agent": "verifier"
+  },
+  "engineering-standards": {
+    "user-invocable": "false"
+  },
+  "project": {
+    "argument-hint": "[what you want built or fixed]"
+  },
+  "project-planning": {
+    "user-invocable": "false"
+  },
+  "sdlc": {
+    "argument-hint": "[standard | high] [max fix rounds, default 2]",
+    "disable-model-invocation": "true"
+  }
+}

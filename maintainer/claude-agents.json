@@ -1,0 +1,178 @@
+{
+  "build": {
+    "skill": "build",
+    "model": "sonnet",
+    "tools": [
+      "Read",
+      "Write",
+      "Edit",
+      "NotebookEdit",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill",
+      "WebFetch",
+      "mcp__context7__*"
+    ],
+    "preload": [
+      "project-planning",
+      "engineering-standards"
+    ]
+  },
+  "check": {
+    "skill": "check",
+    "model": "sonnet",
+    "tools": [
+      "Read",
+      "Write",
+      "Edit",
+      "NotebookEdit",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill",
+      "WebFetch",
+      "mcp__context7__*"
+    ],
+    "preload": [
+      "project-planning",
+      "engineering-standards"
+    ]
+  },
+  "debug": {
+    "skill": "debug",
+    "model": "opus",
+    "tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill",
+      "WebFetch",
+      "mcp__context7__*"
+    ],
+    "preload": [
+      "engineering-standards"
+    ]
+  },
+  "read": {
+    "skill": "read",
+    "model": "sonnet",
+    "tools": [
+      "Read",
+      "Write",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill"
+    ],
+    "preload": [
+      "project-planning",
+      "engineering-standards"
+    ]
+  },
+  "review": {
+    "skill": "review",
+    "model": "opus",
+    "tools": [
+      "Read",
+      "Write",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill",
+      "WebFetch",
+      "mcp__context7__*"
+    ],
+    "preload": [
+      "project-planning",
+      "engineering-standards"
+    ]
+  },
+  "security-auditor": {
+    "skill": "audit",
+    "model": "opus",
+    "tools": [
+      "Read",
+      "Write",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill",
+      "WebFetch",
+      "mcp__context7__*"
+    ],
+    "preload": [
+      "project-planning",
+      "engineering-standards"
+    ]
+  },
+  "test-arch": {
+    "skill": "test-arch",
+    "model": "opus",
+    "tools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill",
+      "WebFetch",
+      "mcp__context7__*",
+      "mcp__playwright__*"
+    ],
+    "preload": [
+      "project-planning",
+      "engineering-standards"
+    ]
+  },
+  "test-gate": {
+    "skill": "test-gate",
+    "model": "sonnet",
+    "tools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill",
+      "mcp__playwright__*"
+    ],
+    "preload": [
+      "project-planning",
+      "engineering-standards"
+    ]
+  },
+  "test-runner": {
+    "skill": "test-runner",
+    "model": "sonnet",
+    "tools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill"
+    ],
+    "preload": [
+      "engineering-standards"
+    ]
+  },
+  "verifier": {
+    "skill": "verifier",
+    "model": "sonnet",
+    "tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill"
+    ],
+    "preload": [
+      "engineering-standards"
+    ]
+  }
+}

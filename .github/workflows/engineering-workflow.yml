@@ -1,0 +1,13 @@
+name: engineering-workflow
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan this branch for secrets
+        run: python3 -B .agents/skills/engineering-standards/scripts/secret_scan.py --mode branch

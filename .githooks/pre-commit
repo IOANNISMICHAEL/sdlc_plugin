@@ -1,0 +1,9 @@
+#!/bin/sh
+# Blocks commits that contain secrets. Enable once per clone: git config core.hooksPath .githooks
+ROOT="$(git rev-parse --show-toplevel)"
+SCAN="$ROOT/.agents/skills/engineering-standards/scripts/secret_scan.py"
+[ -f "$SCAN" ] || exit 0
+python3 -B "$SCAN" --repo "$ROOT" --mode staged && exit 0
+echo "Commit blocked: possible secrets above. Move them to env vars or a secrets manager." >&2
+echo "Reviewed false positive: add 'pragma: allowlist secret' on the line, or the path to .secretscanignore." >&2
+exit 1
